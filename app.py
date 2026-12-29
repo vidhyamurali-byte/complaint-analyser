@@ -12,7 +12,12 @@ if "history" not in st.session_state:
 single, bulk, dash = st.tabs(["Analyze a complaint", "Upload CSV", "Dashboard"])
 
 with single:
-    text = st.text_area("Customer complaint", placeholder="My payment was deducted twice.")
+    st.markdown("**How to use:** 1. Type a complaint or pick an example. 2. Press **Analyze**. 3. Read the result.")
+    examples = ["", "My payment was deducted twice.", "My product arrived broken.",
+                "The delivery is delayed by five days.", "I received the wrong mobile phone.",
+                "My refund has not been processed."]
+    example = st.selectbox("Try an example (optional)", examples)
+    text = st.text_area("Customer complaint (in English)", value=example, placeholder="Type the complaint here", height=120)
     if st.button("Analyze", type="primary"):
         if not clean_text(text):
             st.warning("Please type a complaint in English.")
