@@ -3,8 +3,27 @@ import streamlit as st
 from analyzer import analyze, clean_text
 
 st.set_page_config(page_title="Smart Complaint Analyzer", page_icon="📨", layout="wide")
-st.title("Smart Customer Complaint Analyzer")
-st.caption("Sorts a complaint by category, sentiment and priority, and suggests an action. Please check results before acting.")
+st.markdown("""<style>
+.stApp {background:linear-gradient(160deg,#dbeafe,#eff6ff 60%,#e0e7ff); color:#0f172a}
+header[data-testid="stHeader"] {background:transparent}
+.stApp label, .stApp label p, [data-testid="stMarkdownContainer"] p, [data-testid="stMetric"] *, .stTabs button p, .stApp h3 {color:#0f172a}
+.stApp textarea, .stApp input, div[data-baseweb="select"] > div, [data-testid="stMetric"] {background:#fff !important; color:#0f172a !important}
+[data-testid="stMetric"] {padding:12px 16px; border-radius:12px; border-left:6px solid #2563eb}
+.banner {position:relative; overflow:hidden; text-align:center; padding:36px 20px; border-radius:20px; background:linear-gradient(120deg,#1e3a8a,#2563eb); margin-bottom:12px}
+.banner h1, .banner div, .banner p {position:relative; color:#fff !important; margin:4px 0}
+.shape {position:absolute; opacity:.18; background:#fff}
+.c1 {width:140px; height:140px; border-radius:50%; top:-50px; left:-30px}
+.c2 {width:90px; height:90px; border-radius:50%; bottom:-30px; right:14%}
+.t1 {width:100px; height:90px; top:-10px; right:-10px; clip-path:polygon(50% 0,0 100%,100% 100%)}
+.t2 {width:60px; height:52px; bottom:8px; left:16%; clip-path:polygon(50% 0,0 100%,100% 100%)}
+</style>
+<div class="banner">
+<span class="shape c1"></span><span class="shape c2"></span><span class="shape t1"></span><span class="shape t2"></span>
+<div style="font-size:2rem">💬 🔍 📊</div>
+<h1>Smart Customer Complaint Analyzer</h1>
+<p>Understand every complaint: category, sentiment, priority and next action</p>
+</div>""", unsafe_allow_html=True)
+st.caption("📦 Delivery · 🛠️ Product quality · 🔄 Wrong product · 💰 Refund · 💳 Payment. Please check results before acting.")
 
 if "history" not in st.session_state:
     st.session_state.history = []
